@@ -57,7 +57,9 @@
     // Die Mahlzeit steht hinter dem „#“, dieser Teil wird nie an den Server geschickt.
     // Texte werden nur mit textContent eingesetzt, nie als HTML.
     (function () {
-      var hash = location.hash.slice(1);
+      // Lange Links enthalten alle 100 Zeichen ein „&“, damit sie antippbar bleiben. Ohne diese Zeichen
+      // kann sie auch eine ältere Burnio-Version über „In Burnio öffnen“ lesen.
+      var hash = location.hash.slice(1).replace(/&/g, "");
       var meal = null;
       try {
         var base64 = hash.replace(/-/g, "+").replace(/_/g, "/");
